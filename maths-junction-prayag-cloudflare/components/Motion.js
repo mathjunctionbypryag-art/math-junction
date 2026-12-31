@@ -19,24 +19,43 @@ function onScroll(fn) {
 }
 
 /* Thin progress line at the top, fade-in of .rv blocks, and a dark top bar while a black section is behind it */
-export function PageMotion() {
+// On inner pages (auto), blocks that start below the screen are picked up automatically.
+const AUTO = ".page .grid > *, .page .panel, .page h2.s, .page .stat, .page .news, .page .placeholder, main section.alt .wrap > *, .site > .cta > *";
+const DARK = ".hero, .words, .hs, .cta, .page > .wrap > p:first-child, .page h1.h, .page h1.h + .sub, .page .about";
+
+export function PageMotion({ auto }) {
   const bar = useRef(null);
   useIso(() => {
     const root = document.documentElement;
     window.__rv = 1;
     if (!still()) root.classList.add("js");
+    if (auto && !still()) {
+      [...document.querySelectorAll(AUTO)].forEach((el, i) => {
+        if (el.getBoundingClientRect().top > innerHeight * 0.92) { el.classList.add("rv"); el.style.setProperty("--d", i % 3); }
+      });
+    }
+    const timers = [];
     const io = new IntersectionObserver(
-      (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+      (es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+        // on inner pages, hand the block back to its normal styles once it has arrived (keeps hover effects working)
+        if (auto) timers.push(setTimeout(() => e.target.classList.remove("rv", "in"), 1400));
+      }),
       { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
     );
     document.querySelectorAll(".rv").forEach((el) => io.observe(el));
-    const darks = [...document.querySelectorAll(".hero, .words, .hs, .cta")];
+    const darks = [...document.querySelectorAll(DARK)];
     const off = onScroll(() => {
       const max = root.scrollHeight - innerHeight;
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? clamp(scrollY / max) : 0})`;
       root.classList.toggle("nav-dark", darks.some((d) => { const r = d.getBoundingClientRect(); return r.top <= 30 && r.bottom > 30; }));
     });
-    return () => { off(); io.disconnect(); root.classList.remove("js", "nav-dark"); };
+    return () => {
+      off(); io.disconnect(); timers.forEach(clearTimeout); root.classList.remove("js", "nav-dark");
+      if (auto) document.querySelectorAll(".rv").forEach((el) => el.classList.remove("rv", "in"));
+    };
   }, []);
   return <div className="progress" ref={bar} aria-hidden="true" />;
 }
