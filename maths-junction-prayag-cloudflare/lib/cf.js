@@ -1,4 +1,4 @@
-// Access to Cloudflare: DB = D1 database, FILES = R2 storage, plus the admin secrets.
+// Access to Cloudflare: DB = D1 database, FILES = KV storage for PDFs and the photo, plus the admin secrets.
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { SCHEMA } from "./schema";
 
@@ -18,10 +18,18 @@ export async function db() {
   return d;
 }
 
+// File storage on Cloudflare KV (no payment card needed). One file can be up to 25 MB; the site allows 10 MB.
 export function files() {
-  const f = env().FILES;
-  if (!f) throw new Error("File storage is not connected. Check the r2_buckets part of wrangler.jsonc.");
-  return f;
+  const kv = env().FILES;
+  if (!kv) throw new Error("File storage is not connected. Check the kv_namespaces part of wrangler.jsonc.");
+  return {
+    put: (key, buf, opts) => kv.put(key, buf, { metadata: { type: opts?.httpMetadata?.contentType || "", size: buf.byteLength } }),
+    async get(key) {
+      const { value, metadata } = await kv.getWithMetadata(key, { type: "arrayBuffer" });
+      return value ? { body: value, size: value.byteLength, type: metadata?.type } : null;
+    },
+    delete: (key) => kv.delete(key)
+  };
 }
 
 // Simple limit: at most `max` tries per `seconds` for one key (for login and the enquiry form).
