@@ -8,7 +8,7 @@
 
   // DATABASE (Cloudflare D1). Replace the database_id with your own (README, step 2).
   "d1_databases": [
-    { "binding": "DB", "database_name": "mjp-db", "database_id": "PASTE-YOUR-D1-DATABASE-ID-HERE" }
+    { "binding": "DB", "database_name": "mjp-db", "database_id": "8fa67436-7e5b-4024-be6a-ef43d99fd9ae" }
   ],
 
   // FILE STORAGE for PDFs and the teacher photo (Cloudflare R2). The bucket must be named mjp-files (README, step 3).
