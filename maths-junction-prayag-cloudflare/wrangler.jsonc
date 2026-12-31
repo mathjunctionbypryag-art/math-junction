@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "maths-junction-prayag",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+
+  // DATABASE (Cloudflare D1). Replace the database_id with your own (README, step 2).
+  "d1_databases": [
+    { "binding": "DB", "database_name": "mjp-db", "database_id": "PASTE-YOUR-D1-DATABASE-ID-HERE" }
+  ],
+
+  // FILE STORAGE for PDFs and the teacher photo (Cloudflare R2). The bucket must be named mjp-files (README, step 3).
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "mjp-files" }],
+
+  // Keeps the ADMIN_EMAIL and ADMIN_PASSWORD secrets you add in the dashboard when a new version is deployed.
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}
