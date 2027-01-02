@@ -4,11 +4,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  ["/", "Home", "🏠"], ["/maths", "Maths", "📐"], ["/reasoning", "Reasoning", "🧠"], ["/exams", "Exams", "🎯"],
+  ["/", "Home", "🏠"], ["/learn", "Study", "📖"], ["/maths", "Maths", "📐"], ["/reasoning", "Reasoning", "🧠"], ["/exams", "Exams", "🎯"],
   ["/notes", "Notes", "📚"], ["/tests", "Tests", "📝"], ["/videos", "Videos", "▶️"], ["/progress", "Progress", "📊"],
   ["/about", "About", "👨‍🏫"], ["/contact", "Contact", "🔔"]
 ];
-const TABS = ["/", "/maths", "/tests", "/notes"];
+const TABS = ["/", "/learn", "/tests", "/notes"];
 
 export default function Nav() {
   const path = usePathname();
