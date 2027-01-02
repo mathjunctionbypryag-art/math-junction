@@ -13,6 +13,8 @@ export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY CHECK (id = 1), youtube TEXT, whatsapp TEXT, telegram TEXT, about TEXT, approach TEXT, photo_path TEXT)`,
   `INSERT OR IGNORE INTO settings (id) VALUES (1)`,
   `CREATE TABLE IF NOT EXISTS enquiries (id TEXT PRIMARY KEY, name TEXT NOT NULL, phone TEXT NOT NULL, message TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT ${NOW})`,
+  `CREATE TABLE IF NOT EXISTS lessons (id TEXT PRIMARY KEY, subject TEXT NOT NULL, pos INTEGER NOT NULL DEFAULT 0, title TEXT NOT NULL, summary TEXT, body TEXT NOT NULL, published INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL DEFAULT ${NOW})`,
+  `CREATE INDEX IF NOT EXISTS lessons_subject ON lessons (subject, pos)`,
   `CREATE TABLE IF NOT EXISTS hits (k TEXT NOT NULL, t INTEGER NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS hits_k ON hits (k, t)`
 ];
