@@ -1,0 +1,56 @@
+/* ---------- Study notes ---------- */
+.lesson article{max-width:760px}
+.lesson .lp{font-size:18px;line-height:1.75;margin:14px 0}
+.lesson h2.s{margin:52px 0 14px;font-size:clamp(26px,3.6vw,38px)}
+.lbox{background:color-mix(in srgb,var(--blue) 9%,var(--card));border-left:4px solid var(--blue);border-radius:0 18px 18px 0;padding:16px 20px;margin:18px 0;font-size:18px}
+.lbox p{margin:6px 0;line-height:1.6}
+.lwarn{background:color-mix(in srgb,#ff9f0a 12%,var(--card));border-radius:18px;padding:16px 20px;margin:18px 0}
+.lwarn b{display:block;font-size:13px;letter-spacing:.08em;color:#b25000;margin-bottom:6px}
+:root[data-theme=dark] .lwarn b{color:#ff9f0a}
+.lwarn ul,.ll{margin-left:22px}
+.lwarn li,.ll li{margin:7px 0;line-height:1.6;font-size:17px}
+.lex{border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin:18px 0;background:var(--card)}
+.lex small{font-size:12px;letter-spacing:.14em;color:var(--blue);font-weight:600}
+.lex .q{font-weight:600;font-size:18px;margin:6px 0 10px;line-height:1.55}
+.lex ol{margin-left:22px;color:var(--tx)}
+.lex li{margin:6px 0;line-height:1.6;font-size:17px}
+.lex li:last-child{font-weight:600}
+.lpr{margin:14px 0 14px 24px}
+.lpr>li{margin:14px 0;font-size:17px;line-height:1.6}
+.lpr details{margin-top:6px}
+.lpr summary{color:var(--link);cursor:pointer;font-size:15px}
+.lpr details p{margin-top:6px;padding:10px 14px;border-radius:12px;background:var(--alt)}
+.ltw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:18px}
+.ltw table{font-size:16px;min-width:100%}
+.ltw th{background:var(--alt);font-weight:600;white-space:nowrap}
+.ltw td,.ltw th{padding:11px 14px;vertical-align:top}
+.ltw tr:last-child td{border-bottom:0}
+
+/* drawings */
+.lfig{margin:22px 0;padding:14px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+.lfig figcaption{text-align:center;color:var(--mut);font-size:14px;margin-top:8px}
+.fig{display:block;width:100%;height:auto;max-width:640px;margin:auto;font-family:inherit}
+.fig.raw svg{display:block;width:100%;height:auto;max-width:640px;margin:auto}
+.tl{list-style:none;margin:4px 0 4px 8px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:8px 0 8px 22px;display:flex;gap:12px;flex-wrap:wrap;font-size:16px;line-height:1.5}
+.tl li::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid var(--card)}
+.tl b{min-width:74px;color:var(--blue)}
+.tl span{flex:1;min-width:180px}
+.flowx{display:flex;flex-wrap:wrap;align-items:center;gap:10px 0;justify-content:center}
+.flowx span{display:flex;align-items:center}
+.flowx b{font-weight:500;padding:10px 16px;border-radius:14px;border:1.5px solid var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--card));font-size:15px;text-align:center}
+.flowx i{font-style:normal;color:var(--mut);font-weight:700;padding:0 8px}
+.barx>b{display:block;margin-bottom:10px}
+.barx>div{display:grid;grid-template-columns:minmax(70px,28%) 1fr auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.barx i{display:block;height:18px;background:var(--alt);border-radius:9px;overflow:hidden}
+.barx em{display:block;height:100%;border-radius:9px}
+.serx{display:flex;flex-wrap:wrap;gap:10px 0;justify-content:center}
+.serx span{display:flex;align-items:center}
+.serx b{min-width:46px;padding:10px 8px;text-align:center;border:1.5px solid var(--line);border-radius:12px;font-size:18px;background:var(--card)}
+.serx b.q{border-color:var(--blue);color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+.serx i{font-style:normal;font-size:13px;color:#ff375f;font-weight:600;padding:0 8px;white-space:nowrap}
+
+.lnav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:56px;max-width:760px}
+.lnav .ch:last-child{text-align:right}
+@media(max-width:860px){.lesson .lp,.lbox{font-size:17px}.lnav{grid-template-columns:1fr}.lnav .ch:last-child{text-align:left}}
+@media print{nav.top,.tabs,.cta,footer,.lnav,.progress{display:none!important}.lesson details{display:block}.lesson details>summary{display:none}}
